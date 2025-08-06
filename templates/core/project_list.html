@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+
+{% block title %}All Projects{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📁 All Projects</h2>
+    <a href="{% url 'add_project' %}" class="btn btn-primary">+ Add New Project</a>
+</div>
+
+{% if projects %}
+    <ul class="list-group">
+        {% for project in projects %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <a href="{% url 'project_detail' project.pk %}">{{ project.name }}</a>
+                <span class="text-muted">Created by: {{ project.created_by.username }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-warning" role="alert">
+        No projects found.
+    </div>
+{% endif %}
+{% endblock %}
